@@ -1,33 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description texte="" courant="AFFICHER moyenne"/>
+    <description courant="AFFICHER min_note" texte=""/>
     <extension extnom="inactif"/>
-    <fonction fctcode="" fctetat="inactif"/>
-    <F2 F2para="" F2defaut="" F2lignes="" F2etat="inactif"/>
-    <repere repetat="inactif" repcode="-10#10#-10#10#2#2"/>
-    <param epaisseurLigne="2" totalBoucles="5000000" nbDecimales="8" epaisseurPoint="2" maxBoucle="500000" arrondiAuto="vrai" totalAffichages="1000"/>
-    <item algoitem="FONCTIONS_UTILISEES" code="200#declarationfonctions"/>
-    <item algoitem="VARIABLES" code="100#declarationsvariables">
-        <item algoitem="nb_notes EST_DU_TYPE NOMBRE" code="1#NOMBRE#nb_notes"/>
-        <item algoitem="i EST_DU_TYPE NOMBRE" code="1#NOMBRE#i"/>
-        <item algoitem="note EST_DU_TYPE NOMBRE" code="1#NOMBRE#note"/>
-        <item algoitem="somme EST_DU_TYPE NOMBRE" code="1#NOMBRE#somme"/>
-        <item algoitem="moyenne EST_DU_TYPE NOMBRE" code="1#NOMBRE#moyenne"/>
+    <fonction fctetat="inactif" fctcode=""/>
+    <F2 F2etat="inactif" F2para="" F2defaut="" F2lignes=""/>
+    <repere repcode="-10#10#-10#10#2#2" repetat="inactif"/>
+    <param totalAffichages="1000" totalBoucles="5000000" nbDecimales="8" arrondiAuto="vrai" epaisseurPoint="2" epaisseurLigne="2" maxBoucle="500000"/>
+    <item code="200#declarationfonctions" algoitem="FONCTIONS_UTILISEES"/>
+    <item code="100#declarationsvariables" algoitem="VARIABLES">
+        <item code="1#NOMBRE#nb_notes" algoitem="nb_notes EST_DU_TYPE NOMBRE"/>
+        <item code="1#NOMBRE#i" algoitem="i EST_DU_TYPE NOMBRE"/>
+        <item code="1#NOMBRE#note" algoitem="note EST_DU_TYPE NOMBRE"/>
+        <item code="1#NOMBRE#somme" algoitem="somme EST_DU_TYPE NOMBRE"/>
+        <item code="1#NOMBRE#moyenne" algoitem="moyenne EST_DU_TYPE NOMBRE"/>
+        <item code="1#NOMBRE#min_note" algoitem="min_note EST_DU_TYPE NOMBRE"/>
+        <item code="1#NOMBRE#max_note" algoitem="max_note EST_DU_TYPE NOMBRE"/>
     </item>
-    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
-        <item algoitem="AFFICHER &quot;Combien de notes voulez-vous saisir ?&quot;" code="4#Combien de notes voulez-vous saisir ?#1"/>
-        <item algoitem="LIRE nb_notes" code="2#nb_notes#pasliste"/>
-        <item algoitem="somme PREND_LA_VALEUR 0" code="5#somme#0#pasliste"/>
-        <item algoitem="POUR i ALLANT_DE 1 A nb_notes" code="12#i#1#nb_notes">
-            <item algoitem="DEBUT_POUR" code="13#debutpour"/>
-            <item algoitem="AFFICHER &quot;Entrez une note :&quot;" code="4#Entrez une note :#1"/>
-            <item algoitem="LIRE note" code="2#note#pasliste"/>
-            <item algoitem="somme PREND_LA_VALEUR somme + note" code="5#somme#somme + note#pasliste"/>
-            <item algoitem="FIN_POUR" code="14#finpour"/>
+    <item code="101#debutalgo" algoitem="DEBUT_ALGORITHME">
+        <item code="4#Combien de notes voulez-vous saisir ?#1" algoitem="AFFICHER &quot;Combien de notes voulez-vous saisir ?&quot;"/>
+        <item code="2#nb_notes#pasliste" algoitem="LIRE nb_notes"/>
+        <item code="5#somme#0#pasliste" algoitem="somme PREND_LA_VALEUR 0"/>
+        <item code="5#min_note#20#pasliste" algoitem="min_note PREND_LA_VALEUR 20"/>
+        <item code="5#max_note#0#pasliste" algoitem="max_note PREND_LA_VALEUR 0"/>
+        <item code="12#i#1#nb_notes" algoitem="POUR i ALLANT_DE 1 A nb_notes">
+            <item code="13#debutpour" algoitem="DEBUT_POUR"/>
+            <item code="4#Entrez une note :#1" algoitem="AFFICHER &quot;Entrez une note :&quot;"/>
+            <item code="2#note#pasliste" algoitem="LIRE note"/>
+            <item code="5#somme#somme + note#pasliste" algoitem="somme PREND_LA_VALEUR somme + note"/>
+            <item code="6#note &lt; min_note" algoitem="SI (note &lt; min_note) ALORS">
+                <item code="7#debutsi" algoitem="DEBUT_SI"/>
+                <item code="5#min_note#note#pasliste" algoitem="min_note PREND_LA_VALEUR note"/>
+                <item code="8#finsi" algoitem="FIN_SI"/>
+            </item>
+            <item code="6#note > max_note" algoitem="SI (note > max_note) ALORS">
+                <item code="7#debutsi" algoitem="DEBUT_SI"/>
+                <item code="5#max_note#note#pasliste" algoitem="max_note PREND_LA_VALEUR note"/>
+                <item code="8#finsi" algoitem="FIN_SI"/>
+            </item>
+            <item code="14#finpour" algoitem="FIN_POUR"/>
         </item>
-        <item algoitem="moyenne PREND_LA_VALEUR somme/nb_notes" code="5#moyenne#somme/nb_notes#pasliste"/>
-        <item algoitem="AFFICHER &quot;Moyenne :&quot;" code="4#Moyenne :#0"/>
-        <item algoitem="AFFICHER moyenne" code="3#moyenne#1#pasliste"/>
+        <item code="5#moyenne#somme/nb_notes#pasliste" algoitem="moyenne PREND_LA_VALEUR somme/nb_notes"/>
+        <item code="4#Moyenne : #0" algoitem="AFFICHER &quot;Moyenne : &quot;"/>
+        <item code="3#moyenne#1#pasliste" algoitem="AFFICHER moyenne"/>
+        <item code="4#Note minimale : #0" algoitem="AFFICHER &quot;Note minimale : &quot;"/>
+        <item code="3#min_note#1#pasliste" algoitem="AFFICHER min_note"/>
+        <item code="4#Note maximale : #0" algoitem="AFFICHER &quot;Note maximale : &quot;"/>
+        <item code="3#max_note#1#pasliste" algoitem="AFFICHER max_note"/>
     </item>
-    <item algoitem="FIN_ALGORITHME" code="102#finalgo"/>
+    <item code="102#finalgo" algoitem="FIN_ALGORITHME"/>
 </Algo>

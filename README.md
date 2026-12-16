@@ -12,6 +12,7 @@ Développer un algorithme sous AlgoBox pour analyser une série de notes et suiv
 
 * Initialisation de la structure du projet et de la documentation.
 * Saisie d'un nombre défini de notes via une boucle POUR et calcul de la moyenne.
+* Recherche de la note minimale et de la note maximale.
 
 ## Technologies utilisées
 
